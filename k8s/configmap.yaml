@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+data:
+  APP_TITLE: "Tic Tac Toe on Kubernetes"
+  APP_ENV: "development"
+  APP_MESSAGE: "Hello to everyone from ConfigMap"

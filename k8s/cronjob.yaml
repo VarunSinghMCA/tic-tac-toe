@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: scheduled-job
+spec:
+  schedule: "*/1 * * * *"          # every minute
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: task
+              image: tictactoe:1.0
+              imagePullPolicy: IfNotPresent
+              command:
+                - sh
+                - -c
+                - |
+                  echo "[$(date -u +%FT%TZ)] scheduled-job started"
+                  echo "env=$APP_ENV message=$APP_MESSAGE"
+                  echo "scheduled-job completed"
+              envFrom:
+                - configMapRef:
+                    name: app-config

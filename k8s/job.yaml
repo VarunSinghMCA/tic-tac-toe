@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: one-time-job
+spec:
+  completions: 1
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: task
+          image: tictactoe:1.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              echo "[$(date -u +%FT%TZ)] one-time-job started"
+              echo "env=$APP_ENV"
+              echo "apiKeyLoaded=$([ -n "$API_KEY" ] && echo true || echo false)"
+              echo "one-time-job completed"
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: app-secret

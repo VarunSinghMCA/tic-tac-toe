@@ -1,0 +1,21 @@
+# dependencies and build output
+node_modules/
+dist/
+
+# temp file created by the CronJob suspend/resume step
+patch.yaml
+
+# env files and local secrets
+.env
+.env.*
+*.local
+
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
